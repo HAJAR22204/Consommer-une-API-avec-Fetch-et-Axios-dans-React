@@ -1,70 +1,99 @@
-# Getting Started with Create React App
+# TP 8 : Consommer une API avec Fetch et Axios dans React
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+## Description
 
-## Available Scripts
+Ce TP met en pratique la consommation de donnees depuis une API
+externe dans React. Il compare deux approches : l'utilisation de
+fetch() qui est integre nativement au navigateur, et axios qui est
+une librairie externe simplifiant les requetes HTTP. Les deux
+approches gèrent le chargement, les erreurs et l'affichage des
+donnees.
 
-In the project directory, you can run:
+---
 
-### `npm start`
+## Technologies utilisees
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+- React (via Create React App)
+- JavaScript ES6
+- JSX
+- Hook useState
+- Hook useEffect
+- fetch() natif
+- Axios
+- API jsonplaceholder
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+---
 
-### `npm test`
+## Structure du projet
+```
+src/
+├── App.js
+├── DonneesFetch.js
+├── DonneesAxios.js
+└── index.js
+```
+---
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Composants realises
 
-### `npm run build`
+### DonneesFetch
+Composant qui utilise fetch() pour recuperer une liste de
+publications depuis l'API jsonplaceholder. Il gere trois etats :
+enChargement pour afficher un message pendant la requete,
+erreur pour afficher un message si la requete echoue, et
+publications pour stocker et afficher les donnees recues.
+Affiche les 8 premiers titres de la liste.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+### DonneesAxios
+Composant qui utilise axios pour recuperer une liste de membres
+depuis l'API jsonplaceholder. Il gere les memes trois etats que
+DonneesFetch. Affiche le nom, l'email et la ville de chaque
+membre.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+---
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## Methodes utilisees
 
-### `npm run eject`
+**fetch() :** fonction native du navigateur pour effectuer des
+requetes HTTP. La reponse doit etre convertie en JSON avec
+.json(). Une verification de response.ok est necessaire pour
+detecter les erreurs reseau. Les etapes de traitement sont
+enchainees avec .then(), .catch() et .finally().
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+**axios :** librairie externe qui simplifie les requetes HTTP.
+La reponse est directement disponible dans response.data sans
+conversion manuelle. La syntaxe est plus concise que fetch().
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+**useEffect avec tableau vide :** le tableau de dependances vide
+[] signifie que l'effet ne s'execute qu'une seule fois au montage
+du composant, ce qui est ideal pour charger des donnees initiales.
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+**Gestion des etats de chargement :** trois etats sont utilises
+pour couvrir tous les cas possibles : enChargement affiche un
+message pendant la requete, erreur affiche un message en cas
+d'echec, et les donnees s'affichent une fois la requete reussie.
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+---
 
-## Learn More
+## Differences entre fetch() et axios
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+fetch() est integre au navigateur et ne necessite pas
+d'installation. Il faut convertir la reponse en JSON manuellement
+et verifier response.ok pour les erreurs.
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+axios est une librairie a installer avec npm. La reponse est
+directement disponible dans response.data et les erreurs HTTP
+sont detectees automatiquement.
 
-### Code Splitting
+---
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+## Resultats obtenus
 
-### Analyzing the Bundle Size
+![alt text](image.png)
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+- 8 titres de publications s'affichent dans le premier bloc
+- Les membres avec leur nom, email et ville s'affichent
+- Les messages de chargement apparaissent avant les donnees
+- Les deux requetes fonctionnent correctement
 
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+---
